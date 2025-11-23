@@ -1,0 +1,390 @@
+{
+  "info": {
+    "name": "ZORA Platform API",
+    "description": "Complete API collection for ZORA subscription and billing management platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "subscription_service",
+      "value": "http://localhost:8001/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "customer_service",
+      "value": "http://localhost:8004/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "product_service",
+      "value": "http://localhost:8005/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "billing_service",
+      "value": "http://localhost:8002/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customer_service}}/customers?page=1&limit=20",
+              "host": ["{{customer_service}}"],
+              "path": ["customers"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customer by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customer_service}}/customers/:id",
+              "host": ["{{customer_service}}"],
+              "path": ["customers", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Customer (Individual)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerType\": \"individual\",\n  \"email\": \"john.doe@example.com\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"phone\": \"+33612345678\",\n  \"language\": \"fr\",\n  \"currency\": \"EUR\",\n  \"billingAddress\": {\n    \"line1\": \"123 Rue Example\",\n    \"city\": \"Paris\",\n    \"postalCode\": \"75001\",\n    \"country\": \"FR\"\n  },\n  \"tags\": [\"new\", \"demo\"]\n}"
+            },
+            "url": {
+              "raw": "{{customer_service}}/customers",
+              "host": ["{{customer_service}}"],
+              "path": ["customers"]
+            }
+          }
+        },
+        {
+          "name": "Create Customer (Company)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerType\": \"company\",\n  \"email\": \"contact@company.com\",\n  \"companyName\": \"ACME Corporation\",\n  \"vatNumber\": \"FR12345678901\",\n  \"phone\": \"+33145678901\",\n  \"language\": \"fr\",\n  \"currency\": \"EUR\",\n  \"billingAddress\": {\n    \"line1\": \"10 Boulevard Example\",\n    \"city\": \"Paris\",\n    \"postalCode\": \"75009\",\n    \"country\": \"FR\"\n  },\n  \"segment\": \"enterprise\",\n  \"tags\": [\"b2b\", \"large-account\"]\n}"
+            },
+            "url": {
+              "raw": "{{customer_service}}/customers",
+              "host": ["{{customer_service}}"],
+              "path": ["customers"]
+            }
+          }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jane\",\n  \"phone\": \"+33698765432\",\n  \"tags\": [\"premium\", \"updated\"]\n}"
+            },
+            "url": {
+              "raw": "{{customer_service}}/customers/:id",
+              "host": ["{{customer_service}}"],
+              "path": ["customers", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{customer_service}}/customers/:id",
+              "host": ["{{customer_service}}"],
+              "path": ["customers", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customer Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customer_service}}/customers/stats",
+              "host": ["{{customer_service}}"],
+              "path": ["customers", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "Get All Subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{subscription_service}}/subscriptions?page=1&limit=20",
+              "host": ["{{subscription_service}}"],
+              "path": ["subscriptions"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Subscription by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{subscription_service}}/subscriptions/:id",
+              "host": ["{{subscription_service}}"],
+              "path": ["subscriptions", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"CUSTOMER_ID_HERE\",\n  \"planId\": \"PLAN_ID_HERE\",\n  \"startDate\": \"2024-01-01\",\n  \"billingCycle\": \"monthly\",\n  \"currency\": \"EUR\",\n  \"quantity\": 1,\n  \"autoRenew\": true,\n  \"trialPeriodDays\": 14\n}"
+            },
+            "url": {
+              "raw": "{{subscription_service}}/subscriptions",
+              "host": ["{{subscription_service}}"],
+              "path": ["subscriptions"]
+            }
+          }
+        },
+        {
+          "name": "Update Subscription",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 5,\n  \"autoRenew\": false\n}"
+            },
+            "url": {
+              "raw": "{{subscription_service}}/subscriptions/:id",
+              "host": ["{{subscription_service}}"],
+              "path": ["subscriptions", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Activate Subscription",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{subscription_service}}/subscriptions/:id/activate",
+              "host": ["{{subscription_service}}"],
+              "path": ["subscriptions", ":id", "activate"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cancelImmediately\": false,\n  \"cancellationReason\": \"Switching to competitor\"\n}"
+            },
+            "url": {
+              "raw": "{{subscription_service}}/subscriptions/:id/cancel",
+              "host": ["{{subscription_service}}"],
+              "path": ["subscriptions", ":id", "cancel"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pause Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Temporary suspension\"\n}"
+            },
+            "url": {
+              "raw": "{{subscription_service}}/subscriptions/:id/pause",
+              "host": ["{{subscription_service}}"],
+              "path": ["subscriptions", ":id", "pause"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resume Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resumeImmediately\": true\n}"
+            },
+            "url": {
+              "raw": "{{subscription_service}}/subscriptions/:id/resume",
+              "host": ["{{subscription_service}}"],
+              "path": ["subscriptions", ":id", "resume"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Subscription Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{subscription_service}}/subscriptions/stats",
+              "host": ["{{subscription_service}}"],
+              "path": ["subscriptions", "stats"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
