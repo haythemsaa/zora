@@ -1,0 +1,90 @@
+{
+  "name": "zora-platform",
+  "version": "1.0.0",
+  "description": "Subscription and recurring billing platform for European and Tunisian markets",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "frontend/*",
+    "shared/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm run dev:services\" \"pnpm run dev:frontend\"",
+    "dev:services": "turbo run dev --filter='./services/*'",
+    "dev:frontend": "turbo run dev --filter='./frontend/*'",
+    "build": "turbo run build",
+    "build:services": "turbo run build --filter='./services/*'",
+    "build:frontend": "turbo run build --filter='./frontend/*'",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "test:e2e": "turbo run test:e2e",
+    "test:watch": "turbo run test:watch",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "typecheck": "turbo run typecheck",
+    "migrate": "pnpm --filter=database run migrate",
+    "migrate:rollback": "pnpm --filter=database run migrate:rollback",
+    "migration:create": "pnpm --filter=database run migration:create",
+    "seed": "pnpm --filter=database run seed",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "k8s:deploy": "kubectl apply -f infrastructure/kubernetes/",
+    "k8s:delete": "kubectl delete -f infrastructure/kubernetes/",
+    "prepare": "husky install",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "clean:deps": "find . -name 'node_modules' -type d -prune -exec rm -rf '{}' +"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^18.4.3",
+    "@commitlint/config-conventional": "^18.4.3",
+    "@types/node": "^20.10.5",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.1.1",
+    "turbo": "^1.11.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/zora.git"
+  },
+  "keywords": [
+    "subscription",
+    "billing",
+    "recurring-billing",
+    "saas",
+    "payments",
+    "revenue-recognition",
+    "europe",
+    "tunisia",
+    "nestjs",
+    "react",
+    "typescript"
+  ],
+  "author": "ZORA Team",
+  "license": "MIT",
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
+  }
+}
